@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Diff Application</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="header-content">
+          <h1>PDF Diff Engine</h1>
+          <p>Compare text-heavy PDF documents side-by-side.</p>
+        </div>
+      </header>
+
+      <main>
+        <div class="controls-container">
+          <div class="file-upload">
+            <label for="base-pdf" class="upload-label">
+              <span class="upload-title">Original Document</span>
+              <input type="file" id="base-pdf" accept="application/pdf" />
+              <div class="filename-display" id="base-filename">No file selected</div>
+            </label>
+          </div>
+          
+          <div class="action-area">
+            <button id="compare-btn" class="primary-btn" disabled>Compare</button>
+          </div>
+
+          <div class="file-upload">
+            <label for="modified-pdf" class="upload-label">
+              <span class="upload-title">Modified Document</span>
+              <input type="file" id="modified-pdf" accept="application/pdf" />
+              <div class="filename-display" id="modified-filename">No file selected</div>
+            </label>
+          </div>
+        </div>
+
+        <div id="loading" class="loading-overlay hidden">
+          <div class="spinner"></div>
+          <p id="loading-text">Extracting text...</p>
+        </div>
+
+        <div id="error-message" class="error-banner hidden"></div>
+
+        <div class="diff-container hidden" id="diff-output">
+          <div class="diff-pane">
+            <h2 class="pane-title">Original Text</h2>
+            <div id="diff-left" class="diff-content"></div>
+          </div>
+          <div class="diff-divider"></div>
+          <div class="diff-pane">
+            <h2 class="pane-title">Modified Text</h2>
+            <div id="diff-right" class="diff-content"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+    
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
