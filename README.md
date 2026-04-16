@@ -13,7 +13,17 @@ anywhere.
 
 ## How to use
 
-1. Open `index.html` in your browser
+First, you need to open the app. You have two options: hosted or local.
+
+* **Hosted:** visit **https://mbrukman.github.io/pdf-diff/**
+
+* **Local:**
+
+  1. Clone or download this repo
+  2. Open `index.html` in your browser (there's no build step)
+
+Once you have opened the app in your browser:
+
 1. Click on "Original Document" on the left, select and upload a PDF
 1. Click on "Modified Document" on the right, select and upload a PDF
 1. Click on the "Compare" button
