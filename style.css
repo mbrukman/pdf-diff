@@ -1,3 +1,19 @@
+/*
+ * Copyright 2026 Misha Brukman
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
@@ -249,6 +265,54 @@ del {
   color: var(--diff-del-text);
   border-radius: 2px;
   padding: 0.1rem 0;
+}
+
+/* New Contextual Diff Styles */
+.context-text {
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.diff-content:hover .context-text {
+  opacity: 1;
+}
+
+.diff-hunk-separator {
+  display: block;
+  text-align: center;
+  color: var(--text-secondary);
+  font-weight: bold;
+  padding: 1rem 0;
+  letter-spacing: 0.5rem;
+  border-top: 1px dashed var(--border-color);
+  border-bottom: 1px dashed var(--border-color);
+  margin: 1.5rem 0;
+  background: rgba(15, 23, 42, 0.3);
+}
+
+.diff-section-header {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--accent-color);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--border-color);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.identical-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 3rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-style: italic;
+  font-size: 1.2rem;
 }
 
 /* Custom Scrollbar for diff panes */
